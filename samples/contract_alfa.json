@@ -1,0 +1,39 @@
+{
+  "source": "Instagram Message Image.jpg",
+  "extractor": "fixture:hand-verified-from-image",
+  "vehicle": {
+    "plate_number": {"value": "1FCW483", "confidence": 0.95, "note": "Rego No 1FCW483."},
+    "year_of_manufacture": {"value": "2025", "confidence": 0.4, "note": "Inferred from Comp Date 28/02/2025; year of manufacture not stated explicitly - verify."},
+    "make": {"value": "Alfa Romeo", "confidence": 0.95, "note": "Shown as 'ALFA ROMEO 620DR14' (620DR14 is the variant code)."},
+    "model": {"value": "Giulia Veloce 2.0L T/P 206kW 8Spd Auto Sedan", "confidence": 0.9, "note": ""},
+    "body_type": {"value": "Sedan", "confidence": 0.9, "note": "Body Type SEDAN."},
+    "engine_number": {"value": "1813305", "confidence": 0.9, "note": "Engine No 1813305."},
+    "vin": {"value": "ZAREAELN1P7680702", "confidence": 0.85, "note": "17 chars; verify against compliance plate."},
+    "odometer_km": {"value": "9522", "confidence": 0.95, "note": "Odometer 9522."},
+    "licence_expiry": {"value": "26/06/2026", "confidence": 0.9, "note": "Rego Expiry 26/06/2026."},
+    "colour": {"value": "Vulcano Black", "confidence": 0.95, "note": "No colour field on MR9B Part A."}
+  },
+  "disposal": {
+    "date": {"value": "11/05/2026", "confidence": 0.8, "note": "Using Deal Date 11 MAY 2026; estimated delivery date is 18 MAY 2026 - confirm the legal disposal date."},
+    "selling_price": {"value": "66030.00", "confidence": 0.9, "note": "Total Purchase Amount 66030.00 (incl GST 5634.61)."},
+    "dutiable_value": {"value": "66030.00", "confidence": 0.6, "note": "No separate dutiable value on the contract; defaulted to the total price - confirm market value."}
+  },
+  "purchaser": {
+    "family_name": {"value": "Tan", "confidence": 0.55, "note": "Customer 'Leong Tan' assumed given-first => family 'Tan'. Could be reversed; verify against driver licence."},
+    "given_names": {"value": "Leong", "confidence": 0.55, "note": "See family-name note re: name-order ambiguity."},
+    "date_of_birth": {"value": "11/08/1970", "confidence": 0.97, "note": "DOB 11 AUG 1970."},
+    "drivers_licence": {"value": "3532219", "confidence": 0.9, "note": "Licence No 3532219 (expiry 05 JAN 2027)."},
+    "phone": {"value": "0407 316 506", "confidence": 0.9, "note": "Mobile (0407) 316 506."},
+    "residential_address": {"value": "47 Meriwa St", "confidence": 0.9, "note": "Single address on contract; used for residential and postal."},
+    "residential_suburb": {"value": "Nedlands", "confidence": 0.95, "note": ""},
+    "residential_postcode": {"value": "6009", "confidence": 0.95, "note": ""},
+    "postal_address": {"value": "47 Meriwa St", "confidence": 0.9, "note": "Single address on contract; used for residential and postal."},
+    "postal_suburb": {"value": "Nedlands", "confidence": 0.95, "note": ""},
+    "postal_postcode": {"value": "6009", "confidence": 0.95, "note": ""}
+  },
+  "dealer": {
+    "trade_name": {"value": "Barbagallo Group", "confidence": 0.5, "note": "Only the trading name is visible; full legal name not legible in crop. MR9B has no editable trade-name field (it is a stamp area)."},
+    "licence_number": {"value": null, "confidence": 0.0, "note": "Dealer licence number not legible in the crop."},
+    "stock_register_number": {"value": "52262", "confidence": 0.8, "note": "Stock No 52262."}
+  }
+}

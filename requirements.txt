@@ -1,0 +1,8 @@
+# Core runtime
+PyMuPDF>=1.24       # read/fill/render the MR9B AcroForm
+
+# Extraction backend (optional for offline --from-json runs)
+anthropic>=0.39     # Claude vision extraction of the contract
+
+# Dev
+pytest>=7           # offline end-to-end tests
