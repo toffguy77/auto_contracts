@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Optional
 
 from .acroform import fill_form, FillResult
-from .extract import ClaudeVisionExtractor, load_json
+from .extract import make_extractor, load_json
 from .models import ContractData
 from .report import build_report, write_reports
 
@@ -27,8 +27,13 @@ class PipelineOutputs:
 
 def run(contract: Optional[str] = None, from_json: Optional[str] = None,
         template: str | Path = DEFAULT_TEMPLATE, outdir: str | Path = "output",
-        model: Optional[str] = None) -> PipelineOutputs:
-    """Run the full pipeline. Provide exactly one of ``contract`` or ``from_json``."""
+        model: Optional[str] = None, provider: Optional[str] = None) -> PipelineOutputs:
+    """Run the full pipeline. Provide exactly one of ``contract`` or ``from_json``.
+
+    ``provider`` selects the extraction backend (``anthropic`` / ``openai`` /
+    ``openrouter``); when omitted it is auto-detected from the API key present in
+    the environment.
+    """
     if bool(contract) == bool(from_json):
         raise ValueError("Provide exactly one of contract=... or from_json=...")
 
@@ -39,7 +44,7 @@ def run(contract: Optional[str] = None, from_json: Optional[str] = None,
         # The XOR check above guarantees contract is set here; assert for clarity
         # and to satisfy type checkers.
         assert contract is not None
-        data = ClaudeVisionExtractor(model=model).extract(contract)
+        data = make_extractor(provider=provider, model=model).extract(contract)
         source = contract
 
     outdir = Path(outdir)
