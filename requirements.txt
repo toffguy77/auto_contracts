@@ -1,0 +1,10 @@
+# Core runtime
+PyMuPDF>=1.24       # read/fill/render the MR9B AcroForm; render PDFs to images
+
+# Extraction backends (all optional for offline --from-json runs; install the
+# one matching your provider)
+anthropic>=0.39     # provider: anthropic  (ANTHROPIC_API_KEY)
+openai>=1.40        # provider: openai / openrouter  (OPENAI_API_KEY / OPENROUTER_API_KEY)
+
+# Dev
+pytest>=7           # offline end-to-end tests

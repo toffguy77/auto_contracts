@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Generated artefacts
+output/
+
+# Working copy of the downloaded template
+form_original.pdf
+
+# Secrets
+.env
+*.key
