@@ -224,7 +224,10 @@ def build_plan(doc: "fitz.Document", data: ContractData):
 
 def fill_form(data: ContractData, template_path: str | Path, output_path: str | Path):
     """Fill every copy of every planned field and save. Returns FillResults."""
-    doc = fitz.open(str(template_path))
+    try:
+        doc = fitz.open(str(template_path))
+    except Exception as e:
+        raise RuntimeError(f"Failed to open template PDF {template_path}: {e}") from e
     plan, results = build_plan(doc, data)
 
     for page in doc:
@@ -241,7 +244,10 @@ def fill_form(data: ContractData, template_path: str | Path, output_path: str | 
 
 def read_back(pdf_path: str | Path) -> dict[str, str]:
     """Read filled field values back out of a PDF (for verification/tests)."""
-    doc = fitz.open(str(pdf_path))
+    try:
+        doc = fitz.open(str(pdf_path))
+    except Exception as e:
+        raise RuntimeError(f"Failed to open PDF {pdf_path}: {e}") from e
     out: dict[str, str] = {}
     for page in doc:
         for w in page.widgets():

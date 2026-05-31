@@ -23,10 +23,16 @@ DEFAULT_MODEL = os.environ.get("AUTOCONTRACTS_MODEL", "claude-opus-4-8")
 
 
 def load_json(path: str | Path) -> ContractData:
-    data = json.loads(Path(path).read_text())
+    p = Path(path)
+    if not p.is_file():
+        raise FileNotFoundError(f"Extraction JSON not found: {p}")
+    try:
+        data = json.loads(p.read_text())
+    except json.JSONDecodeError as e:
+        raise ValueError(f"Invalid JSON in {p}: {e}") from e
     cd = ContractData.from_dict(data)
-    cd.extractor = cd.extractor or f"json:{Path(path).name}"
-    cd.source = cd.source or str(path)
+    cd.extractor = cd.extractor or f"json:{p.name}"
+    cd.source = cd.source or str(p)
     return cd
 
 
@@ -64,6 +70,8 @@ class ClaudeVisionExtractor:
         if not self.api_key:
             raise RuntimeError("ANTHROPIC_API_KEY is not set; or use --from-json.")
         path = Path(contract_path)
+        if not path.is_file():
+            raise FileNotFoundError(f"Contract file not found: {path}")
         client = anthropic.Anthropic(api_key=self.api_key)
         resp = client.messages.create(
             model=self.model, max_tokens=2000, system=EXTRACTION_SYSTEM,

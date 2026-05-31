@@ -15,7 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from autocontracts.pipeline import run            # noqa: E402
-from autocontracts.acroform import read_back, TEXT_FIELDS, DATE_FIELDS  # noqa: E402
+from autocontracts.acroform import read_back, fill_form, TEXT_FIELDS, DATE_FIELDS  # noqa: E402
+from autocontracts.extract import load_json       # noqa: E402
+from autocontracts.models import ContractData     # noqa: E402
 
 FIXTURE = ROOT / "samples" / "contract_alfa.json"
 
@@ -69,3 +71,17 @@ def test_address_groups(rb):
 def test_name_ambiguity_flagged_low_confidence(out):
     assert "family_name" in out.report["low_confidence"]
     assert "given_names" in out.report["low_confidence"]
+
+
+def test_load_json_clear_errors(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        load_json(tmp_path / "nope.json")
+    bad = tmp_path / "bad.json"
+    bad.write_text("{not valid json")
+    with pytest.raises(ValueError):
+        load_json(bad)
+
+
+def test_fill_form_missing_template_clear_error(tmp_path):
+    with pytest.raises(RuntimeError):
+        fill_form(ContractData(), tmp_path / "missing.pdf", tmp_path / "out.pdf")

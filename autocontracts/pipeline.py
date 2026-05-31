@@ -36,6 +36,9 @@ def run(contract: Optional[str] = None, from_json: Optional[str] = None,
         data = load_json(from_json)
         source = from_json
     else:
+        # The XOR check above guarantees contract is set here; assert for clarity
+        # and to satisfy type checkers.
+        assert contract is not None
         data = ClaudeVisionExtractor(model=model).extract(contract)
         source = contract
 
